@@ -99,6 +99,23 @@ local locale = {
 
 	title_students = 'Schüler:innen',
 
+	-- Students page
+	title_manage_students = 'So verwaltest du deine Schüler:innen',
+	md_manage_students =
+[[Hier siehst du alle Accounts, die du angelegt hast. Klicke auf einen
+Benutzernamen, um die gespeicherten Projekte dieser Schüler:in einzusehen.
+Möchtest du einen einzelnen Account entfernen, klicke auf das X neben dem
+Benutzernamen. Möchtest du mehrere Accounts auf einmal entfernen, setze die
+Häkchen bei den Benutzernamen (oder klicke auf „Alle auswählen“), klicke auf
+„Ausgewählte löschen“ und bestätige mit deinem Passwort.
+Accounts, die länger als 12 Monate inaktiv sind, werden automatisch gelöscht.]],
+	b_select_all = 'Alle auswählen',
+	b_delete_selected = 'Ausgewählte löschen',
+	confirm_delete_students = '@1 Schüler:innen werden dauerhaft gelöscht. Gib dein Passwort ein, um das zu bestätigen.',
+	err_no_students_selected = 'Keine Schüler:innen ausgewählt.',
+	title_students_deleted = 'Schüler:innen gelöscht',
+	students_deleted = '@1 Schüler:innen wurden dauerhaft gelöscht.',
+
 	title_create_accounts = 'Accounts anlegen',
 	md_provide_csv =
 [[Du erstellst für jede Schüler:in einen Benutzernamen und ein Passwort. Wichtig: Verwende keine echten Namen – denk dir stattdessen neutrale Benutzernamen aus (z. B. schueler3). So bleiben deine Schüler:innen auf der Plattform anonym. Damit du selbst weißt, welcher Account zu wem gehört, solltest du dir eine eigene Liste anlegen. 

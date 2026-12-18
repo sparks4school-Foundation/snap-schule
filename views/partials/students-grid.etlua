@@ -13,18 +13,12 @@
 
 	<div class="v-user__options-column">
 		<div class="v-user__options-block">
-				<h3 class="v-user__options-block-title">So verwaltest du deine Schüler:innen</h3>
+				<h3 class="v-user__options-block-title"><%= locale.get('title_manage_students') %></h3>
 				<div class="v-user__options-block-contents">
 					<%
 						render(
 							'frontend.views.partials.markdown',
-							{ content = [[
-Hier siehst du alle Accounts, die du angelegt hast. Klicke auf einen
-Benutzernamen, um die gespeicherten Projekte dieser Schüler:in einzusehen.
-Möchtest du einen Account entfernen, klicke einfach auf das X neben dem
-Benutzernamen. Der Account wird damit dauerhaft gelöscht.
-Accounts, die länger als 12 Monate inaktiv sind, werden automatisch gelöscht.
-							]] }
+							{ content = locale.get('md_manage_students') }
 						)
 				%>
 				</div>
@@ -34,9 +28,17 @@ Accounts, die länger als 12 Monate inaktiv sind, werden automatisch gelöscht.
 	<div class="v-user__options-column">
 		<div class="v-class__options-students">
 			<h3 class="v-class__options-title"><%= locale.get('title_students') %></h3>
+			<button class="c-button --yellow --small v-class__options-students-select-all" onclick="
+				document.querySelectorAll('input[name=student]').forEach(
+					box => { box.checked = true; }
+				);
+			">
+				<div class="c-button__text"><%= locale.get('b_select_all') %></div>
+			</button>
 			<ul class="v-class__options-students-list">
 				<% for _, student in pairs(students) do %>
 					<li class="v-class__options-students-list-item">
+						<input type="checkbox" name="student" value="<%= student.username %>">
 						<span class="v-class__options-students-list-name">
 							<a href="/user/<%= student.username %>"><%= student.username %></a>
 						</span>
@@ -62,6 +64,49 @@ Accounts, die länger als 12 Monate inaktiv sind, werden automatisch gelöscht.
 					</li>
 				<% end %>
 			</ul>
+			<button class="c-button --red --small v-class__options-students-delete" onclick="deleteSelectedStudents()">
+				<div class="c-button__text"><%= locale.get('b_delete_selected') %></div>
+			</button>
+			<script>
+				function deleteSelectedStudents () {
+					var usernames = Array.from(
+							document.querySelectorAll('input[name=student]:checked'),
+							box => box.value
+						),
+						input = document.querySelector('.c-modal-message__prompt');
+					if (usernames.length == 0) {
+						genericError("<%- locale.get('err_no_students_selected') %>");
+						return;
+					}
+					var send = nop;
+					input.type = 'password';
+					input.value = '';
+					// once the dialog is closed: normal text field again, then send
+					modalMessage.addEventListener('transitionend', function reset () {
+						if (modalMessage.classList.contains('--is-hidden')) {
+							input.type = 'text';
+							input.value = '';
+							modalMessage.removeEventListener('transitionend', reset);
+							send();
+						}
+					});
+					prompt(
+						"<%- locale.get('confirm_delete_students', '@1') %>"
+							.replace('@1', usernames.length),
+						password => {
+							send = () => cloud.post(
+								'/delete_students',
+								() => { window.location.reload(); },
+								{
+									usernames: usernames,
+									password: hex_sha512(password)
+								}
+							);
+						},
+						nop
+					);
+				}
+			</script>
 		</div>
 	</div>
 	<% end %>

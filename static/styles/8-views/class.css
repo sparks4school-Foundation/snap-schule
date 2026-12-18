@@ -227,6 +227,21 @@
 }
 
 
+.v-class__options-students-list-item input {
+  margin-right: var(--space-8);
+}
+
+
+.v-class__options-students-select-all {
+  margin-bottom: var(--space-12);
+}
+
+
+.v-class__options-students-delete {
+  margin-top: var(--space-24);
+}
+
+
 .v-class__options-students-list-name a {
   font-family: var(--fontFamily-mono);
   color: var(--color-blue);
