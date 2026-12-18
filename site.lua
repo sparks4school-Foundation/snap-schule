@@ -358,17 +358,20 @@ app:match('/perma_delete/:username', respond_to({
 -- teachers delete several of their students at once
 app:match('/delete_students', respond_to({
 	POST = package.loaded.json_params(capture_errors(function (self)
+		-- logged in teacher with the right password
 		if not self.current_user then yield_error(err.not_logged_in) end
 		if not self.current_user.is_teacher then yield_error(err.auth) end
 		if self.current_user.password ~= hash_password(
 				tostring(self.params.password), self.current_user.salt) then
 			yield_error(err.wrong_password)
 		end
+		-- at least one student selected
 		local usernames = self.params.usernames
 		if type(usernames) ~= 'table' or #usernames == 0 then
 			yield_error(locale.get('err_no_students_selected'))
 		end
 
+		-- check all of them first: each must be this teacher's student
 		local students = {}
 		for _, username in ipairs(usernames) do
 			local student = package.loaded.AllUsers:find({
@@ -381,6 +384,7 @@ app:match('/delete_students', respond_to({
 			table.insert(students, student)
 		end
 
+		-- then delete them
 		for _, student in ipairs(students) do
 			UserController.hard_delete(student)
 		end
