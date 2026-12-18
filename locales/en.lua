@@ -98,6 +98,23 @@ local locale = {
 
 	title_students = 'Students',
 
+	-- Students page
+	title_manage_students = 'How to manage your students',
+	md_manage_students =
+[[Here you see all the accounts you have created. Click on a username to see
+that student's saved projects.
+To remove a single account, click the X next to the username. To remove
+several accounts at once, tick their checkboxes (or click "Select all"),
+click "Delete selected" and confirm with your password.
+Accounts that have been inactive for more than 12 months are deleted
+automatically.]],
+	b_select_all = 'Select all',
+	b_delete_selected = 'Delete selected',
+	confirm_delete_students = '@1 students will be permanently deleted. Enter your password to confirm.',
+	err_no_students_selected = 'No students selected.',
+	title_students_deleted = 'Students deleted',
+	students_deleted = '@1 students have been permanently deleted.',
+
 	title_create_accounts = 'Create Accounts',
 	md_provide_csv =
 [[Please, provide a CSV file with `username` and `password` columns for all your learners.
