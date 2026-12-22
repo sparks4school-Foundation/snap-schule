@@ -1,0 +1,72 @@
+/**
+ * Components / Hero
+ */
+
+
+.c-hero {
+  height: var(--space-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 1280px) {
+    height: var(--space-240);
+  }
+
+  @media (min-width: 1536px) {
+    height: var(--space-320);
+  }
+}
+
+
+.c-hero__subtitle {
+  font-family: var(--fontFamily-mono);
+  font-size: var(--fontSize-18);
+}
+
+
+.c-hero__title {
+  margin-top: var(--space-8);
+
+  font-size: var(--fontSize-32);
+  font-weight: 900;
+
+  @media (min-width: 1280px) {
+    font-size: var(--fontSize-48);
+  }
+
+  @media (min-width: 1536px) {
+    font-size: var(--fontSize-64);
+  }
+}
+
+
+/* User pages */
+.c-hero.--user-page {
+  background-color: var(--color-black);
+  background-image:
+    url('../../images/graphic--slashes-vertical-on-dark.svg'),
+    url('../../images/graphic--composition-rounded-on-black.svg');
+
+  background-position:
+    top 16px left 16px,
+    top right;
+
+  background-repeat:
+    no-repeat,
+    no-repeat;
+
+  background-size:
+    auto calc(100% - 32px),
+    contain;
+
+
+  .c-hero__subtitle {
+    color: var(--color-yellow);
+  }
+
+  .c-hero__title {
+    color: var(--color-white);
+  }
+}
