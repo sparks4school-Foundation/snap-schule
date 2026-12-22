@@ -1,14 +1,12 @@
 <% content_for('title', current_user.username) %>
-<header class="v-user__header u-padding-x">
-	<div class="v-user__header-type">
-		<%= current_user:isadmin()
-			and 'admin'
-			or locale.get('title_' .. account_type .. '_account')
-		%>
-	</div>
-	
-	<h1 class="v-user__header-name"><%- current_user.username %></h1>
-</header>
+
+<% render('frontend.views.partials.hero', {
+	model		= 'user-page',
+	subtitle	= current_user:isadmin()
+				and 'admin'
+				or locale.get('title_' .. account_type .. '_account'),
+	title		= current_user.username,
+}) %>
 
 <div class="u-padding-x">
 	<div class="v-user__puzzles">
