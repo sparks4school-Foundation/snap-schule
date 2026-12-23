@@ -1,0 +1,107 @@
+/**
+ * Views / Student Management
+ */
+
+
+.v-students-mngt__contents {
+  margin-top: var(--space-32);
+}
+
+
+
+
+
+/* Tools */
+
+
+.v-students-mngt__tools {
+
+  @media (min-width: 768px) {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+
+
+.v-students-mngt__filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+
+.v-students-mngt__actions {
+  display: none;
+
+  @media (min-width: 640px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+
+
+
+
+/* Table */
+
+
+.v-students-mngt__table {
+  position: relative;
+  margin-top: var(--space-32);
+}
+
+
+.v-students-mngt__table-head {
+  padding-bottom: var(--space-4);
+
+  border-bottom: 1px solid var(--color-grey-300);
+
+  font-family: var(--fontFamily-mono);
+  font-size: var(--fontSize-14);
+  color: var(--color-grey-400);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+
+.v-students-mngt__table-head-desktop {
+  display: none;
+}
+
+
+.v-students-mngt__accounts {
+  padding-top: var(--space-24);
+
+  display: grid;
+  grid-row-gap: var(--space-24);
+}
+
+
+.c-student-mngt-row__mobile-only {
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+
+
+
+
+/* Add accounts */
+
+
+.v-students-mngt__add-accounts {
+  margin-top: var(--space-64);
+}

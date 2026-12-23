@@ -6,7 +6,7 @@
 .c-button {
   width: fit-content;
   min-height: var(--space-32);
-  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16);
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-12);
 
   display: flex;
   align-items: center;
@@ -25,7 +25,7 @@
   /* Small */
   &.--small {
     min-height: var(--space-32);
-    padding: var(--space-12) var(--space-8) var(--space-12) var(--space-12);
+    padding: var(--space-8) var(--space-8) var(--space-8) var(--space-12);
     gap: var(--space-10);
   }
 
@@ -91,6 +91,7 @@
 
 .c-button__text {
   font-size: var(--fontSize-14);
+
   line-height: var(--lineHeight-120);
   text-decoration: none;
   transition: color var(--duration-200) ease-in-out;

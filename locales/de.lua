@@ -99,6 +99,12 @@ local locale = {
 
 	title_students = 'Schüler:innen',
 
+	-- Students Management
+	-- ====================
+	title_students_management = 'Your Student\'s Accounts**',
+	dd_title_class = 'Class**',
+	dd_all_classes = 'All Classes**',
+
 	-- Students page
 	title_manage_students = 'So verwaltest du deine Schüler:innen',
 	md_manage_students =
@@ -118,7 +124,7 @@ Accounts, die länger als 12 Monate inaktiv sind, werden automatisch gelöscht.]
 
 	title_create_accounts = 'Accounts anlegen',
 	md_provide_csv =
-[[Du erstellst für jede Schüler:in einen Benutzernamen und ein Passwort. Wichtig: Verwende keine echten Namen – denk dir stattdessen neutrale Benutzernamen aus (z. B. schueler3). So bleiben deine Schüler:innen auf der Plattform anonym. Damit du selbst weißt, welcher Account zu wem gehört, solltest du dir eine eigene Liste anlegen. 
+[[Du erstellst für jede Schüler:in einen Benutzernamen und ein Passwort. Wichtig: Verwende keine echten Namen – denk dir stattdessen neutrale Benutzernamen aus (z. B. schueler3). So bleiben deine Schüler:innen auf der Plattform anonym. Damit du selbst weißt, welcher Account zu wem gehört, solltest du dir eine eigene Liste anlegen.
 Bitte gib die Benutzernamen und Passwörter als CSV an – das ist eine einfache Tabelle mit kommagetrennten Werten, die du z.B. in Excel oder LibreOffice erstellen und als „CSV" speichern oder einfach von Hand schreiben kannst. Die erste Zeile enthält die Überschriften `username` und `password`, darunter folgt pro Zeile ein Account.
 **Beispiel:**]],
 	title_upload_csv = 'CSV-Datei hochladen',
@@ -163,7 +169,7 @@ Bitte gib die Benutzernamen und Passwörter als CSV an – das ist eine einfache
 	review_pending_text = [[
 **Vielen Dank für deine Anfrage eines kostenlosen Snap! Schule Accounts**
 
-Wir prüfen deinen Antrag und werden uns in Kürze bei dir melden. 
+Wir prüfen deinen Antrag und werden uns in Kürze bei dir melden.
 
 Bitte überprüf regelmäßig deinen E-Mail-Posteingang, einschließlich des Spam-Ordners.
 

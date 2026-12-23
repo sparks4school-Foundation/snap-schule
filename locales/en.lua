@@ -96,6 +96,13 @@ local locale = {
 	title_student_puzzles = 'Student\'s Puzzles',
 	title_teacher_puzzles = 'Teacher\'s Puzzles',
 
+	-- Students Management
+	-- ====================
+	title_students_management = 'Your Student\'s Accounts',
+	dd_title_class = "Class",
+	dd_all_classes = "All Classes",
+
+
 	title_students = 'Students',
 
 	-- Students page

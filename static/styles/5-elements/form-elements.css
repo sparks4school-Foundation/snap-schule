@@ -5,7 +5,6 @@
 
 label {
 
-
   &.e-label__checkbox {
     display: flex;
 
@@ -23,11 +22,21 @@ label {
 }
 
 
+
+
+
+/* Inputs */
+
+
+input[type="search"],
 input[type="text"],
 input[type="password"],
-textarea {
+textarea,
+select {
   all: unset;
-  padding: var(--space-8) var(--space-10);
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
 
   font-family: var(--fontFamily-mono);
   letter-spacing: -0.025rem;
@@ -43,8 +52,35 @@ textarea {
 }
 
 
+input[type="search"],
+input[type="text"],
+input[type="password"] {
+  height: var(--space-40);
+  padding: var(--space-8) var(--space-12);
+}
+
+
+textarea {
+  padding: var(--space-8) var(--space-12) var(--space-16);
+}
+
+
+select {
+  height: var(--space-40);
+  padding: var(--space-8) var(--space-48) var(--space-8) var(--space-12);
+
+  align-items: center;
+
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.4737 16.332C12.1791 16.5723 11.7444 16.5549 11.4698 16.2803L3.96978 8.78028C3.67689 8.48739 3.67689 8.01262 3.96978 7.71973C4.26268 7.42684 4.73744 7.42684 5.03033 7.71973L12.0001 14.6895L18.9698 7.71973C19.2627 7.42684 19.7374 7.42684 20.0303 7.71973C20.3232 8.01262 20.3232 8.48739 20.0303 8.78028L12.5303 16.2803L12.4737 16.332Z' fill='%23006AFF'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-8) center;
+}
+
+
 input[type="checkbox"] {
   all: unset;
+
+  box-sizing: border-box;
   display: inline-block;
   width: var(--space-24);
   height: var(--space-24);
@@ -66,28 +102,6 @@ input[type="checkbox"] {
 
   &:hover {
     cursor: pointer;
-  }
-}
-
-
-select {
-  all: unset;
-  padding: var(--space-8) var(--space-40) var(--space-8) var(--space-10);
-
-  font-family: var(--fontFamily-mono);
-  letter-spacing: -0.025rem;
-
-  background-color: var(--color-grey-200);
-  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.4737 16.332C12.1791 16.5723 11.7444 16.5549 11.4698 16.2803L3.96978 8.78028C3.67689 8.48739 3.67689 8.01262 3.96978 7.71973C4.26268 7.42684 4.73744 7.42684 5.03033 7.71973L12.0001 14.6895L18.9698 7.71973C19.2627 7.42684 19.7374 7.42684 20.0303 7.71973C20.3232 8.01262 20.3232 8.48739 20.0303 8.78028L12.5303 16.2803L12.4737 16.332Z' fill='%23006AFF'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right var(--space-6) center;
-  border-radius: var(--borderRadius-default);
-
-  transition: all var(--duration-200);
-
-  &:hover {
-    cursor: pointer;
-    background-color: var(--color-white);
   }
 }
 

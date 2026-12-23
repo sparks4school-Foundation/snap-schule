@@ -1,0 +1,66 @@
+<%
+local banned_class = banned and '--is-banned' or ''
+local actions = {
+	{name = 'view', action = 'view()', title = 'View student\'s page**', icon = 'eye'},
+	{name = 'user', action = 'studentChangeUsername()', title = 'Change username**', icon = 'user'},
+	{name = 'password', action = 'studentUpdatePassword()', title = 'Change password**', icon = 'key'},
+	{name = 'delete', action = 'studentDelete()', title = 'Delete user**', icon = 'x-circle'},
+	{name = 'ban', action = 'studentBan()', title = 'Ban user**', icon = 'hand-raised'},
+}
+%>
+
+<article class="c-student-mngt-row <%= banned_class %>" data-student="<%= name %>">
+
+	<div class="c-student-mngt-row__checkbox">
+		<input type="checkbox" data-student-selected>
+	</div>
+
+	<div class="c-student-mngt-row__name">
+		<a href="/user/<%= name %>" class="c-student-mngt-row__name-anchor"><%= name %></a>
+	</div>
+
+	<div class="c-student-mngt-row__classes">
+		<% for i, class in ipairs(classes) do %>
+			<div class="c-student-mngt-row__class">
+				<a href="#" class="c-student-mngt-row__class-anchor"><%= class %></a>
+				<button onclick="studentRemoveFromClass()"
+					class="c-student-mngt-row__class-removal"
+					aria-label="Remove from class**"
+				>
+					<% render('frontend.static.svg.icon-cross--24x24') %>
+				</button>
+			</div>
+		<% end %>
+	</div>
+
+	<div class="c-student-mngt-row__expiry-date">
+		<span class="c-student-mngt-row__mobile-only">expires on </span>
+		<%= expiry_date %>
+	</div>
+
+	<div class="c-student-mngt-row__actions-list">
+		<% for key, item in ipairs(actions) do
+			local icon_path = 'frontend.static.svg.icon-' .. item.icon .. '--24x24'
+			if item.action == 'view' then %>
+
+				<a href="/user/<%= name %>"
+					aria-label="<%= item.title %>"
+					class="c-student-mngt-row__action --<%= item.name %>"
+				>
+					<% render(icon_path) %>
+				</a>
+
+			<% else %>
+
+				<button onclick="<%= item.action %>"
+					aria-label="<%= item.title %>"
+					class="c-student-mngt-row__action --<%= item.name %>"
+				>
+					<% render(icon_path) %>
+				</button>
+
+			<% end
+		end %>
+	</div>
+
+</article>
