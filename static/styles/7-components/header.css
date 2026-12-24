@@ -87,20 +87,22 @@
 
 
 .c-header__menu {
-  position: fixed;
-  top: var(--space-56);
-  right: -100%;
-  bottom: 0;
-  width: 100%;
-  z-index: var(--zindex-menu);
+  width: var(--space-280);
 
-  padding: var(--space-24) var(--space-16) var(--space-48);
+  position: fixed;
+  z-index: var(--zindex-menu);
+  top: var(--space-72);
+  right: -100%;
+
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
 
-  background-color: var(--color-white);
   border-left: 1px solid var(--color-grey-300);
+  border-radius: var(--borderRadius-default);
+  background-color: var(--color-white);
+  overflow: hidden;
+
   transition: right var(--duration-400) ease-in-out;
 
   @media (min-width: 640px) {
@@ -116,19 +118,30 @@
   }
 
   &.--is-visible {
-    right: 0;
+    right: var(--space-16);
   }
 }
 
 
 .c-header__menu-list {
+  padding: var(--space-32) var(--space-20) var(--space-80);
+
   display: grid;
   gap: var(--space-8);
 
+  background-image: url('../../images/graphic--composition-menu.svg');
+  background-position: bottom right;
+  background-repeat: no-repeat;
+  background-size: 24%;
+
   @media (min-width: 1240px) {
+    padding: unset;
+
     display: flex;
     flex-direction: row;
     gap: var(--space-16);
+
+    background-image: unset;
   }
 }
 
@@ -205,15 +218,19 @@
 
 
 .c-header__menu-user {
-  margin-top: var(--space-48);
+  padding: var(--space-24) var(--space-20) var(--space-40);
 
   display: flex;
   align-items: center;
   gap: var(--space-12);
 
+  background-color: var(--color-grey-100);
+
   @media (min-width: 1240px) {
-    margin-top: 0;
+    padding: unset;
     gap: var(--space-8);
+
+    background-color: unset;
   }
 }
 
@@ -232,10 +249,6 @@
 .c-header__menu-user-links {
   font-size: var(--fontSize-16);
   color: var(--color-grey-400);
-
-  @media (min-width: 1240px) {
-    /* font-size: var(--fontSize-18); */
-  }
 }
 
 
@@ -265,11 +278,11 @@
   transition: var(--duration-400);
   pointer-events: none;
 
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: rgba(0, 0, 0, 0.9);
   background-image: url('../../images/graphic--composition-menu-bg.svg');
   background-position: bottom left;
   background-repeat: no-repeat;
-  background-size: 100%;
+  background-size: 70%;
 
   &.--is-visible {
     opacity: 1;
@@ -278,6 +291,10 @@
 
   @media (min-width: 640px) {
     background-size: 40%;
+  }
+
+  @media (min-width: 728px) {
+    background-size: 30%;
   }
 
   @media (min-width: 1240px) {
