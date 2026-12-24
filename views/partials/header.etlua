@@ -83,3 +83,5 @@ local menu = {
 	</nav>
 
 </header>
+
+<div class="c-header__menu-background" data-menu="background"></div>
