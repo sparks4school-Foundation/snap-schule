@@ -108,18 +108,19 @@ if current_user.is_teacher or current_user:isadmin() then
 				};
 			</script>
 			</div>
-<!--
+			<% if current_user.is_teacher and not current_user:isadmin() then %>
 			<div class="v-user__options-column">
 				<div class="v-user__options-block">
 					<h3 class="v-user__options-block-title"><%= locale.get('title_delete_account') %></h3>
 					<div class="v-user__options-block-contents">
 						<p>
-							<%= locale.get('text_automatic_account_deletion') %>
+							<%= locale.get('text_delete_account') %>
 						</p>
+						<input type="password" name="delete-password" placeholder="<%= locale.get('placeholder_current_password') %>">
 						<div class="--buttons">
 							<% render('frontend.views.partials.button', {
 								label	= locale.get('b_delete_account'),
-								url	 	= '#',
+								action	= 'deleteAccount()',
 								color	= 'red',
 								icon	= 'arrow-right',
 							}) %>
@@ -127,7 +128,13 @@ if current_user.is_teacher or current_user:isadmin() then
 					</div>
 				</div>
 			</div>
--->
+			<script>
+				function deleteAccount () {
+					var input = document.querySelector('input[name="delete-password"]');
+					cloud.delete('/my_user', () => { location.href = '/'; }, { password: hex_sha512(input.value) });
+				}
+			</script>
+			<% end %>
 		</div>
 
 	</section>

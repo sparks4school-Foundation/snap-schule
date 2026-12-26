@@ -132,6 +132,7 @@ If you also create a private class, all these accounts will be associated to it.
 	text_automatic_account_deletion = 'Accounts are automatically deactivated after one year of inactivity. We do not collect or store any personal information.',
 	title_delete_account = 'Delete Account',
 	b_delete_account = 'Delete Account',
+	text_delete_account = 'Your account will be deleted. Your students\' accounts will remain, but you will no longer be able to manage them. Enter your password to confirm.',
 	title_change_password = 'Change my password',
 	placeholder_current_password = 'current password',
 	placeholder_new_password = 'new password',

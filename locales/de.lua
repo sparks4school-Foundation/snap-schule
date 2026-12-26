@@ -131,6 +131,7 @@ Bitte gib die Benutzernamen und Passwörter als CSV an – das ist eine einfache
 	text_automatic_account_deletion = 'Accounts werden automatisch ein Jahr nach ihrer letzten Aktivität gelöscht. Wir erheben und speichern keine personenbezogenen Daten.',
 	title_delete_account = 'Account löschen',
 	b_delete_account = 'Account löschen',
+	text_delete_account = 'Dein Account wird gelöscht. Die Accounts deiner Schüler:innen bleiben bestehen, du kannst sie danach aber nicht mehr verwalten. Gib zum Bestätigen dein Passwort ein.',
 	title_change_password = 'Passwort ändern',
 	placeholder_current_password = 'Aktuelles Passwort',
 	placeholder_new_password = 'Neues Passwort',
