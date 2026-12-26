@@ -103,6 +103,9 @@ local locale = {
 	md_manage_students =
 [[Here you see all the accounts you have created. Click on a username to see
 that student's saved projects.
+If a student has forgotten their password, tick their checkbox, click
+"Reset passwords" and confirm with your own password. You will then see a
+list of the new passwords.
 To remove a single account, click the X next to the username. To remove
 several accounts at once, tick their checkboxes (or click "Select all"),
 click "Delete selected" and confirm with your password.
@@ -114,6 +117,16 @@ automatically.]],
 	err_no_students_selected = 'No students selected.',
 	title_students_deleted = 'Students deleted',
 	students_deleted = '@1 students have been permanently deleted.',
+
+	-- Resetting student passwords
+	b_reset_passwords = 'Reset passwords',
+	confirm_reset_passwords = 'Selected accounts: @1. Each one gets a new password. Enter your own password to confirm.',
+	title_passwords_reset = 'New passwords',
+	msg_passwords_reset = 'This list is shown only once. Copy or print it before you close this window.',
+	th_username = 'Username',
+	th_new_password = 'New password',
+	b_copy = 'Copy',
+	b_print = 'Print',
 
 	title_create_accounts = 'Create Accounts',
 	md_provide_csv =

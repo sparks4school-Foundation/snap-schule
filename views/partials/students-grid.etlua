@@ -64,6 +64,9 @@
 					</li>
 				<% end %>
 			</ul>
+			<button class="c-button --yellow --small v-class__options-students-reset" onclick="resetSelectedPasswords()">
+				<div class="c-button__text"><%= locale.get('b_reset_passwords') %></div>
+			</button>
 			<button class="c-button --red --small v-class__options-students-delete" onclick="deleteSelectedStudents()">
 				<div class="c-button__text"><%= locale.get('b_delete_selected') %></div>
 			</button>
@@ -105,6 +108,88 @@
 						},
 						nop
 					);
+				}
+				function resetSelectedPasswords () {
+					var usernames = Array.from(
+							document.querySelectorAll('input[name=student]:checked'),
+							box => box.value
+						),
+						input = document.querySelector('.c-modal-message__prompt'),
+						send = nop;
+					if (usernames.length == 0) {
+						genericError("<%- locale.get('err_no_students_selected') %>");
+						return;
+					}
+					input.type = 'password';
+					input.value = '';
+					// once the dialog is closed: normal text field again, then send
+					modalMessage.addEventListener('transitionend', function reset () {
+						if (modalMessage.classList.contains('--is-hidden')) {
+							input.type = 'text';
+							input.value = '';
+							modalMessage.removeEventListener('transitionend', reset);
+							send();
+						}
+					});
+					prompt(
+						"<%- locale.get('confirm_reset_passwords', '@1') %>"
+							.replace('@1', usernames.length),
+						password => {
+							send = () => cloud.post(
+								'/reset_student_passwords',
+								response => { showNewPasswords(response.passwords); },
+								{ usernames: usernames, password: hex_sha512(password) }
+							);
+						},
+						nop
+					);
+				}
+				function showNewPasswords (list) {
+					var box = document.createElement('div'),
+						buttons = document.createElement('div');
+					if (!modalMessage.matches('.--is-hidden:not(.--is-transitioning)')) {
+						setTimeout(() => { showNewPasswords(list); }, 100);
+						return;
+					}
+					alert("<%- locale.get('msg_passwords_reset') %>", { title: "<%- locale.get('title_passwords_reset') %>" });
+					box.className = 'v-class__passwords-list';
+					box.style.cssText = 'max-height: 40vh; overflow-y: auto';
+					box.appendChild(passwordTable(document, list));
+					buttons.className = 'v-class__passwords-buttons';
+					buttons.style.cssText = 'display: flex; justify-content: center; gap: var(--space-8)';
+					buttons.innerHTML =
+						'<button class="c-button --yellow --small"><div class="c-button__text"><%- locale.get('b_copy') %></div></button>' +
+						'<button class="c-button --yellow --small"><div class="c-button__text"><%- locale.get('b_print') %></div></button>';
+					buttons.firstChild.onclick = () => navigator.clipboard.writeText(
+						list.map(entry => entry.username + '\t' + entry.password).join('\n')
+					);
+					buttons.lastChild.onclick = () => { printPasswords(list); };
+					document.querySelector('.c-modal-message__message').append(box, buttons);
+				}
+				function passwordTable (doc, list) {
+					var table = doc.createElement('table');
+					table.className = 'v-class__passwords-table';
+					table.style.cssText = 'margin: 0 auto; border-collapse: separate; border-spacing: 12px 4px';
+					[["<%- locale.get('th_username') %>", "<%- locale.get('th_new_password') %>"]]
+						.concat(list.map(entry => [entry.username, entry.password]))
+						.forEach((row, index) => {
+							var tr = table.insertRow();
+							row.forEach(text => {
+								tr.appendChild(doc.createElement(index ? 'td' : 'th')).textContent = text;
+							});
+						});
+					return table;
+				}
+				function printPasswords (list) {
+					var frame = document.getElementById('password-print-frame') ||
+							document.body.appendChild(document.createElement('iframe')),
+						doc = frame.contentDocument,
+						heading = doc.createElement('h1');
+					frame.id = 'password-print-frame';
+					frame.style.cssText = 'position: fixed; width: 0; height: 0; border: 0';
+					heading.textContent = "<%- locale.get('title_passwords_reset') %>";
+					doc.body.replaceChildren(heading, passwordTable(doc, list));
+					frame.contentWindow.print();
 				}
 			</script>
 		</div>
