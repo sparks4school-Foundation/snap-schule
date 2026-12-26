@@ -395,3 +395,50 @@ app:match('/delete_students', respond_to({
 		})
 	end))
 }))
+
+-- teachers set new random passwords for several of their students
+app:match('/reset_student_passwords', respond_to({
+	POST = package.loaded.json_params(capture_errors(function (self)
+		-- logged in teacher with the right password
+		if not self.current_user then yield_error(err.not_logged_in) end
+		if not self.current_user.is_teacher then yield_error(err.auth) end
+		if self.current_user.password ~= hash_password(
+				tostring(self.params.password), self.current_user.salt) then
+			yield_error(err.wrong_password)
+		end
+		-- at least one student selected
+		local usernames = self.params.usernames
+		if type(usernames) ~= 'table' or #usernames == 0 then
+			yield_error(locale.get('err_no_students_selected'))
+		end
+
+		-- check all of them first: each must be this teacher's student
+		local students, seen = {}, {}
+		for _, username in ipairs(usernames) do
+			local student = Users:find({ username = tostring(username) })
+			if not (student and student.role == 'student' and
+					student.creator_id == self.current_user.id) then
+				yield_error(err.auth)
+			end
+			if not seen[student.id] then
+				seen[student.id] = true
+				table.insert(students, student)
+			end
+		end
+
+		-- then set a new password for each
+		local passwords = {}
+		for _, student in ipairs(students) do
+			local password, prehash = random_password()
+			student:update({
+				password = hash_password(prehash, student.salt)
+			})
+			table.insert(passwords, {
+				username = student.username,
+				password = password
+			})
+		end
+
+		return jsonResponse({ passwords = passwords })
+	end))
+}))

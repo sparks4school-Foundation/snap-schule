@@ -104,6 +104,9 @@ local locale = {
 	md_manage_students =
 [[Hier siehst du alle Accounts, die du angelegt hast. Klicke auf einen
 Benutzernamen, um die gespeicherten Projekte dieser Schüler:in einzusehen.
+Hat jemand das Passwort vergessen, setze das Häkchen beim Benutzernamen,
+klicke auf „Passwörter zurücksetzen“ und bestätige mit deinem eigenen
+Passwort. Du bekommst dann eine Liste mit den neuen Passwörtern.
 Möchtest du einen einzelnen Account entfernen, klicke auf das X neben dem
 Benutzernamen. Möchtest du mehrere Accounts auf einmal entfernen, setze die
 Häkchen bei den Benutzernamen (oder klicke auf „Alle auswählen“), klicke auf
@@ -115,6 +118,16 @@ Accounts, die länger als 12 Monate inaktiv sind, werden automatisch gelöscht.]
 	err_no_students_selected = 'Keine Schüler:innen ausgewählt.',
 	title_students_deleted = 'Schüler:innen gelöscht',
 	students_deleted = '@1 Schüler:innen wurden dauerhaft gelöscht.',
+
+	-- Resetting student passwords
+	b_reset_passwords = 'Passwörter zurücksetzen',
+	confirm_reset_passwords = 'Ausgewählte Accounts: @1. Jeder bekommt ein neues Passwort. Gib dein eigenes Passwort ein, um das zu bestätigen.',
+	title_passwords_reset = 'Neue Passwörter',
+	msg_passwords_reset = 'Diese Liste wird nur dieses eine Mal angezeigt. Kopiere oder drucke sie, bevor du das Fenster schließt.',
+	th_username = 'Benutzername',
+	th_new_password = 'Neues Passwort',
+	b_copy = 'Kopieren',
+	b_print = 'Drucken',
 
 	title_create_accounts = 'Accounts anlegen',
 	md_provide_csv =
