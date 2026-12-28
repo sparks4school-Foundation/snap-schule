@@ -327,6 +327,11 @@ app:match('/create_students', respond_to({
 	POST = package.loaded.json_params(schule_utils.create_learners)
 }))
 
+-- free suggestions for taken usernames, before creating
+app:match('/suggest_usernames', respond_to({
+	POST = package.loaded.json_params(schule_utils.suggest_usernames)
+}))
+
 app:get('/user_admin', capture_errors(function (self)
 	self.items_per_page = 150
 	if self.current_user then

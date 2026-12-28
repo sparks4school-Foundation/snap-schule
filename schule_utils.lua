@@ -244,4 +244,58 @@ utils.create_learners = capture_errors(function (self)
 	})
 end)
 
+-- anna -> anna2, anna3...; schueler01 -> schueler01-2...
+utils.suggest_username = function (username, is_free)
+	local separator = username:match('%d$') and '-' or ''
+	local number = 2
+	while not is_free(username .. separator .. number) do
+		number = number + 1
+	end
+	return username .. separator .. number
+end
+
+-- taken usernames, each with a free suggestion; creates nothing
+utils.suggest_usernames = capture_errors(function (self)
+	assert_user_can_create_accounts(self)
+	local usernames = self.params.usernames
+	if type(usernames) ~= 'table' then
+		yield_error('Malformed JSON Provided.')
+	end
+
+	if #usernames > 50 then
+		yield_error('Please limit bulk creation to 50 users.')
+	end
+
+	local names, posted = {}, {}
+	for i, name in ipairs(usernames) do
+		names[i] = type(name) == 'string' and util.trim(name:lower()) or ''
+		posted[names[i]] = true
+	end
+
+	local taken, seen, suggested = {}, {}, {}
+	local function exists(name)
+		return package.loaded.AllUsers:find({ username = name })
+	end
+	local function is_free(candidate)
+		return not (posted[candidate] or suggested[candidate] or
+			exists(candidate))
+	end
+	for i, name in ipairs(names) do
+		if name ~= '' then
+			if seen[name] or exists(name) then
+				local suggestion = utils.suggest_username(name, is_free)
+				suggested[suggestion] = true
+				table.insert(taken, {
+					index = i - 1, username = name, suggestion = suggestion
+				})
+			end
+			seen[name] = true
+		end
+	end
+	-- cjson.empty_array, else an empty list is sent as {}
+	return jsonResponse({
+		taken = #taken > 0 and taken or package.loaded.cjson.empty_array
+	})
+end)
+
 return utils
