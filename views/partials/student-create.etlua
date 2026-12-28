@@ -75,7 +75,7 @@
 						{
 							skipEmptyLines: true,
 							header: true,
-							complete: (results) => {
+							complete: (results) => suggest_usernames(results, () => {
 								let post_body = { users: results.data };
 
 								cloud.post(
@@ -83,10 +83,36 @@
 									() => { window.location.reload() },
 									post_body
 								);
-							}
+							})
 						}
 					);
 				};
+			};
+			let suggest_usernames = function (results, create) {
+				cloud.post(
+					'/suggest_usernames',
+					(response) => {
+						let taken = response.taken;
+						if (taken.length === 0) { return create(); }
+						// So that Markdown doesn't break the rendering
+						let literal = function (text) {
+							return String(text).replace(/[^a-zA-Z0-9]/gu, function (character) {
+								return '&#' + character.codePointAt(0) + ';';
+							});
+						};
+						confirm(
+							"<%= locale.get('msg_usernames_taken') %>\n\n" +
+								taken.map(t => '- ' + literal(t.username) + ' → ' + literal(t.suggestion)).join('\n') +
+								"\n\n<%= locale.get('msg_use_suggestions') %>",
+							() => {
+								taken.forEach(t => { if (results.data[t.index]) { results.data[t.index].username = t.suggestion; } });
+								div.querySelector('textarea#students').value = Papa.unparse(results.data, { newline: '\n', columns: results.meta.fields });
+								div.querySelector('.csv').value = '';
+							}
+						);
+					},
+					{ usernames: results.data.map(user => user.username) }
+				);
 			};
 			div.querySelector('button[name="bulk-create"]').addEventListener(
 				'click',

@@ -126,6 +126,8 @@ If you also create a private class, all these accounts will be associated to it.
 	text_paste_csv = 'Alternatively, paste the contents of a CSV file:',
 	b_create_users = 'Create Users',
 	title_bulk_creation = 'Bulk account creation',
+	msg_usernames_taken = 'Not all usernames are free. No accounts have been created yet. Suggestions:',
+	msg_use_suggestions = 'OK puts the suggestions into your list. Check them, then click "Create Users" again.',
 	title_account = 'Account',
 	title_update_details = 'Update details',
 	b_update_details = 'Update details',

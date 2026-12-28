@@ -125,6 +125,8 @@ Bitte gib die Benutzernamen und Passwörter als CSV an – das ist eine einfache
 	text_paste_csv = 'Alternativ kannst du die Tabelle auch direkt hier hinein kopieren:',
 	b_create_users = 'Account anlegen',
 	title_bulk_creation = 'So legst du Accounts für deine Schüler:innen an',
+	msg_usernames_taken = 'Nicht alle Benutzernamen sind frei. Es wurde noch kein Account angelegt. Vorschläge:',
+	msg_use_suggestions = 'Mit Ok werden die Vorschläge in deine Liste übernommen. Prüfe sie und klicke dann noch einmal auf „Account anlegen“.',
 	title_account = 'Account',
 	title_update_details = 'Details aktualisieren',
 	b_update_details = 'Details aktualisieren',
