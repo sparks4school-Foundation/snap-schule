@@ -5,7 +5,7 @@
 
 .c-button {
   width: fit-content;
-  min-height: var(--space-32);
+  height: var(--space-32);
   padding: var(--space-8) var(--space-12) var(--space-8) var(--space-12);
 
   display: flex;
@@ -24,13 +24,17 @@
 
   /* Small */
   &.--small {
-    min-height: var(--space-32);
+    height: var(--space-32);
     padding: var(--space-8) var(--space-8) var(--space-8) var(--space-12);
     gap: var(--space-10);
   }
 
   @media (min-width: 420px) {
-    min-height: var(--space-40);
+    height: var(--space-40);
+
+    &.--small {
+      height: var(--space-32);
+    }
   }
 
 
@@ -98,8 +102,13 @@
   font-weight: bold;
   text-wrap: balance;
 
+
   @media (min-width: 420px) {
     font-size: var(--fontSize-16);
+
+    .c-button.--small & {
+      font-size: var(--fontSize-14);
+    }
   }
 }
 

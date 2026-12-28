@@ -23,12 +23,12 @@
   }
 
   @media (min-width: 1536px) {
-    padding-right: var(--space-64);
-    padding-left: var(--space-64);
+    padding-right: var(--space-96);
+    padding-left: var(--space-96);
   }
 
   @media (min-width: 1792px) {
-    padding-right: var(--space-80);
-    padding-left: var(--space-80);
+    padding-right: var(--space-160);
+    padding-left: var(--space-160);
   }
 }

@@ -1,6 +1,7 @@
 <%
 local html_element = action and 'button' or 'a'
 local color_class = '--' .. color
+local size_class = size == 'small' and '--small' or ''
 local icon_path = 'frontend.static.svg.icon-' .. icon .. '--24x24'
 
 if url and external then
@@ -19,7 +20,7 @@ end
 		target="<%= target or '_self' %>"
 	<% end %>
 
-	class="c-button <%= color_class %>"
+	class="c-button <%= color_class %> <%= size_class %>"
 	<%- data_attribute or '' %>
 >
 	<div class="c-button__text"><%= label %></div>

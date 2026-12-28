@@ -7,7 +7,10 @@
   padding-top: var(--space-56);
   padding-bottom: var(--space-72);
 
-  overflow-x: hidden;
+  /* ToDo: Review how to sort this out */
+  /* It was added to use position sitcky on student management*/
+  overflow-x: hidden;   /* old browsers: sticky stays broken there */
+  overflow-x: clip;     /* modern browsers: sticky works */
 
   @media (min-width: 1024px) {
     padding-bottom: var(--space-96);
