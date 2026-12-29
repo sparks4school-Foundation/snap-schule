@@ -109,7 +109,7 @@ app:get('/getting_started', capture_errors(cached(function (self)
 end)))
 
 app:get('/students_management', capture_errors(cached(function (self)
-	return { render = 'static/students_management', css_class = 'students-mgmt' }
+	return { render = 'students_management', css_class = 'students-mgmt' }
 end)))
 
 app:get('/tutorial(/:num)', capture_errors(cached(function (self)

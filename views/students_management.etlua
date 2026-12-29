@@ -1,0 +1,151 @@
+<%
+content_for('title', locale.get('title_students_management'))
+
+local students = {
+	{
+		'student_username',
+		'Class Name 01',
+		'16/12/2027',
+	},
+}
+%>
+
+<% render('frontend.views.partials.hero', {
+	model		= 'user-page',
+	subtitle	= current_user.username,
+	title		= locale.get('title_students_management'),
+}) %>
+
+<div class="v-students-mngt__contents">
+
+	<div class="v-students-mngt__accounts-wrapper u-padding-x">
+
+		<!-- Tools -->
+		<div class="v-students-mngt__tools">
+
+			<div class="v-students-mngt__filters">
+
+				<!-- Class -->
+				<div class="v-students-mngt__filter-class">
+					<label for="class" class="u-visually-hidden">
+						<%= locale.get('dd_title_class') %>
+					</label>
+					<select id="class"
+						class="--small"
+						name="grade"
+						onchange="FAKE_filter_grade(this.value)"
+					>
+						<option value="all"><%= locale.get('dd_all_classes') %></option>
+						<option value="my-class-01">My Class 01</option>
+						<option value="my-class-02">My Class 02</option>
+					</select>
+				</div>
+
+				<!-- Search -->
+				<div class="v-students-mngt__filter-search">
+					<label for="search" class="u-visually-hidden">
+						Search**
+					</label>
+					<input id="search"
+						name="search"
+						type="search"
+						class="--small"
+						placeholder="Search"
+						required
+					>
+				</div>
+
+			</div>
+
+			<!-- Actions - Desktop -->
+			<div class="v-students-mngt__actions --desktop">
+				<%
+					render('frontend.views.partials.button', {
+						label		= 'Delete**',
+						action 		= 'FAKE__studentDelete()',
+						color		= 'black',
+						size		= 'small',
+						icon		= 'x-circle',
+					})
+					render('frontend.views.partials.button', {
+						label		= 'Add to class**',
+						action 		= 'FAKE__studentAddToClass()',
+						color		= 'black',
+						size		= 'small',
+						icon		= 'plus',
+					})
+				%>
+			</div>
+
+		</div>
+
+		<!-- Table -->
+		<div class="v-students-mngt__table">
+
+			<!-- Table head -->
+			<div class="v-students-mngt__table-head">
+				<div class="v-students-mngt__table-head-col --select-all">
+					<input type="checkbox" data-student-mngt="select-all">
+				</div>
+				<div class="v-students-mngt__table-head-col --accounts">Accounts (32 Listed)</div>
+				<div class="v-students-mngt__table-head-col --classes">Classes</div>
+				<div class="v-students-mngt__table-head-col --expiry-date">Expiry Date</div>
+				<div class="v-students-mngt__table-head-col --actions">Actions</div>
+			</div>
+
+			<!-- Accounts -->
+			<div class="v-students-mngt__accounts">
+				<%
+					render('frontend.views.partials.student-mngt-row', {
+						name		= 'bad_banned_student',
+						classes		= {'Class Name 01'},
+						expiry_date	= '16/12/2027',
+						banned		= true
+					})
+
+					render('frontend.views.partials.student-mngt-row', {
+						name		= 'clever_student_username',
+						classes		= {'Class Name 01','Class Name 02','Class Name 03'},
+						expiry_date	= '16/12/2027',
+						banned		= false
+					})
+					for i = 1, 10 do
+						render('frontend.views.partials.student-mngt-row', {
+							name		= 'student_username',
+							classes		= {'Class Name 01'},
+							expiry_date	= '16/12/2027',
+							banned		= false
+						})
+					end
+				%>
+			</div>
+
+		</div>
+
+		<!-- Actions - Mobile -->
+		<div class="v-students-mngt__actions --mobile">
+			<%
+				render('frontend.views.partials.button', {
+					label		= 'Delete**',
+					action 		= 'FAKE__studentDelete()',
+					color		= 'black',
+					size		= 'small',
+					icon		= 'x-circle',
+				})
+				render('frontend.views.partials.button', {
+					label		= 'Add to class**',
+					action 		= 'FAKE__studentAddToClass()',
+					color		= 'black',
+					size		= 'small',
+					icon		= 'plus',
+				})
+			%>
+		</div>
+
+	</div>
+
+	<div class="v-students-mngt__add-accounts">
+		Add accounts
+	</div>
+
+</div>
