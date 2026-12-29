@@ -124,6 +124,32 @@ input[type="checkbox"] {
 }
 
 
+input[type="file"] {
+  width: 100%;
+  padding: var(--space-8);
+  background: var(--color-grey-200);
+  border-radius: var(--borderRadius-default);
+  font-family: var(--fontFamily-mono);
+  cursor: pointer;
+}
+
+
+input[type="file"]::file-selector-button {
+  margin-right: var(--space-12);
+  padding: var(--space-8) var(--space-16);
+  border: 0;
+  border-radius: var(--borderRadius-default);
+  background: var(--color-yellow);
+  color: var(--color-black);
+  font: inherit;
+  cursor: pointer;
+}
+
+
+input[type="file"]::file-selector-button:hover { background: var(--color-blue); color: var(--color-white); }
+input[type="file"]:focus-visible { outline: var(--space-2) solid var(--color-blue); outline-offset: var(--space-2); }
+
+
 button[type="submit"] {
   all: unset;
   box-sizing: border-box;
