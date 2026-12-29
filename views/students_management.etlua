@@ -18,11 +18,13 @@ local students = {
 
 <div class="v-students-mngt__contents">
 
-	<div class="v-students-mngt__accounts-wrapper u-padding-x">
+	<!-- Students -->
+	<section class="v-students-mngt__students u-padding-x">
 
 		<!-- Tools -->
 		<div class="v-students-mngt__tools">
 
+			<!-- Filters -->
 			<div class="v-students-mngt__filters">
 
 				<!-- Class -->
@@ -87,14 +89,14 @@ local students = {
 				<div class="v-students-mngt__table-head-col --select-all">
 					<input type="checkbox" data-student-mngt="select-all">
 				</div>
-				<div class="v-students-mngt__table-head-col --accounts">Accounts (32 Listed)</div>
+				<div class="v-students-mngt__table-head-col --accounts">Students (32 Listed)</div>
 				<div class="v-students-mngt__table-head-col --classes">Classes</div>
 				<div class="v-students-mngt__table-head-col --expiry-date">Expiry Date</div>
 				<div class="v-students-mngt__table-head-col --actions">Actions</div>
 			</div>
 
-			<!-- Accounts -->
-			<div class="v-students-mngt__accounts">
+			<!-- Students -->
+			<div class="v-students-mngt__table-contents">
 				<%
 					render('frontend.views.partials.student-mngt-row', {
 						name		= 'bad_banned_student',
@@ -142,10 +144,12 @@ local students = {
 			%>
 		</div>
 
-	</div>
+	<section>
 
-	<div class="v-students-mngt__add-accounts">
-		Add accounts
-	</div>
+	<!-- Student Creation -->
+	<section class="v-students-mngt__create-students">
+		<h2 class="c-heading__section-title"><%= locale.get('title_create_accounts') %></h2>
+		<% render('frontend.views.partials.student-create') %>
+	</section>
 
 </div>

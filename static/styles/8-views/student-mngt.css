@@ -12,7 +12,7 @@
 }
 
 
-.v-students-mngt__accounts-wrapper {
+.v-students-mngt__students {
   position: relative;
   padding-bottom: var(--space-40); /* Sticky actions */
 }
@@ -134,7 +134,7 @@
 }
 
 
-.v-students-mngt__accounts {
+.v-students-mngt__table-contents {
   padding-top: var(--space-32);
 
   display: grid;
