@@ -186,6 +186,7 @@
 /* Add accounts */
 
 
-.v-students-mngt__add-accounts {
-  margin-top: var(--space-64);
+.v-students-mngt__create {
+  margin-top: var(--space-80);
+  padding-top: var(--space-16);
 }

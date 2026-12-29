@@ -80,27 +80,6 @@
 }
 
 
-.v-user__options-column {
-
-  @media (min-width: 1024px) {
-    padding-right: var(--space-40);
-  }
-
-  @media (min-width: 1280px) {
-    padding-right: var(--space-64);
-
-    &:first-child {
-      grid-column-start: 2;
-    }
-  }
-}
-
-
-.v-user__options-block {
-
-}
-
-
 .v-user__options-block-title {
   font-size: var(--fontSize-20);
   font-weight: 900;
@@ -115,12 +94,6 @@
 
     &:not(:first-of-type) {
       margin-top: var(--space-16);
-    }
-
-    code {
-      font-family: var(--fontFamily-mono);
-      font-size: var(--fontSize-16);
-      color: var(--color-blue);
     }
   }
 

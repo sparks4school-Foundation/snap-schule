@@ -87,6 +87,13 @@
 	}
 
 
+	/* code */
+	p code {
+		font-family: var(--fontFamily-mono);
+		color: var(--color-blue);
+	}
+
+
 	/* Lists */
 	ul {
 		margin-top: var(--space-16);

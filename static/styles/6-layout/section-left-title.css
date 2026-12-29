@@ -1,0 +1,39 @@
+/**
+ * Layout / Section Left Title
+ *
+ * .l-section-left-title
+ * - .l-section-left-title__title
+ * - .l-section-left-title__contents
+ * --- .l-section-left-title__cols-2
+**/
+
+
+.l-section-left-title {
+  padding-top: var(--space-16);
+
+  @media (min-width: 1280px) {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: calc(100cqw / 12);
+  }
+
+  @media (min-width: 1536px) {
+    padding-right: calc(100cqw / 12);
+  }
+}
+
+
+.l-section-left-title__contents {
+  margin-top: var(--space-32);
+}
+
+
+.l-section-left-title__cols-2 {
+  display: grid;
+  row-gap: var(--space-32);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: calc(100cqw / 12);
+  }
+}

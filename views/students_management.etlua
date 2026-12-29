@@ -34,7 +34,7 @@ local students = {
 					</label>
 					<select id="class"
 						class="--small"
-						name="grade"
+						name="class"
 						onchange="FAKE_filter_grade(this.value)"
 					>
 						<option value="all"><%= locale.get('dd_all_classes') %></option>
@@ -144,12 +144,11 @@ local students = {
 			%>
 		</div>
 
-	<section>
+	</section>
 
 	<!-- Student Creation -->
-	<section class="v-students-mngt__create-students">
-		<h2 class="c-heading__section-title"><%= locale.get('title_create_accounts') %></h2>
+	<div class="v-students-mngt__create u-padding-x">
 		<% render('frontend.views.partials.student-create') %>
-	</section>
+	</div>
 
 </div>

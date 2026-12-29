@@ -126,9 +126,8 @@ automatically.]],
 	md_provide_csv =
 [[Please, provide a CSV file with `username` and `password` columns for all your learners.
 
-If you also create a private class, all these accounts will be associated to it.
-
-**Example:**]],
+If you also create a private class, all these accounts will be associated to it.]],
+	title_example = 'Example',
 	title_upload_csv = 'Upload the CSV File',
 	text_paste_csv = 'Alternatively, paste the contents of a CSV file:',
 	b_create_users = 'Create Users',

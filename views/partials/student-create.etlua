@@ -1,50 +1,83 @@
-<div class="v-user__options-contents">
-	<script src="/static/js/papaparse.min.js"></script>
+<section class="l-section-left-title u-border-top-double">
 
-	<div class="v-user__options-column">
-		<div class="v-user__options-block">
-			<h3 class="v-user__options-block-title"><%= locale.get('title_bulk_creation') %></h3>
-			<div class="v-user__options-block-contents">
-				<%
-					render(
-						'frontend.views.partials.markdown',
-						{ content = locale.get('md_provide_csv') }
-					)
-				%>
-				<div class="--code">
-					username,password<br>
-					schueler01,hkjasd895mdas<br>
-					schueler02,xajglasibkasx
+	<div class="l-section-left-title__title">
+		<h2 class="c-heading__section-title">
+			<%= locale.get('title_create_accounts') %>
+		</h2>
+	</div>
+
+	<div class="l-section-left-title__contents">
+		<div class="l-section-left-title__cols-2">
+
+			<div class="v-user__options-block">
+				<h3 class="v-user__options-block-title"><%= locale.get('title_bulk_creation') %></h3>
+				<div class="v-user__options-block-contents">
+					<%
+						render(
+							'frontend.views.partials.markdown',
+							{ content = locale.get('md_provide_csv') }
+						)
+					%>
+					<div>
+						<p><%= locale.get('title_example') %>:</p>
+						<div class="--code">
+							username,password<br>
+							schueler01,hkjasd895mdas<br>
+							schueler02,xajglasibkasx
+						</div>
+					</div>
 				</div>
 			</div>
-		</div>
-	</div>
 
-	<div class="v-user__options-column">
-		<div class="v-user__options-block">
-			<h3 class="v-user__options-block-title"><%= locale.get('title_upload_csv') %></h3>
-			<div class="v-user__options-block-contents">
-				<form enctype="multipart/form-data" onsubmit="return false;">
-					<input type="file"
-						class="form-control csv"
-						placeholder=""
-						aria-label="Upload a CSV File"
-						aria-describedby="button-addon1"
-						name="csv"
-					>
-					<p><b><%= locale.get('text_paste_csv') %></b></p>
-					<textarea id="students" name="students" rows="10" placeholder="username,password"></textarea>
-					<button name="bulk-create" type="submit">
-						<div class="e-submit__text"><%= locale.get('b_create_users') %></div>
-						<div class="e-submit__icon">
-							<% render('frontend.static.svg.icon-arrow-right--24x24') %>
+			<div class="v-user__options-block">
+
+				<h3 class="v-user__options-block-title"><%= locale.get('title_upload_csv') %></h3>
+
+				<div class="v-user__options-block-contents">
+					<form enctype="multipart/form-data" onsubmit="return false;">
+						<input type="file"
+							class="form-control csv"
+							placeholder=""
+							aria-label="Upload a CSV File"
+							aria-describedby="button-addon1"
+							name="csv"
+						>
+
+						<div>
+							<p><b><%= locale.get('text_paste_csv') %></b></p>
+							<textarea id="students" name="students" rows="10" placeholder="username,password"></textarea>
 						</div>
-					</button>
-				</form>
+
+						<div>
+							<label for="class">
+								<%= locale.get('dd_title_class') %>
+							</label>
+							<select id="class"
+								class="--small"
+								name="class"
+							>
+								<option value="all"><%= locale.get('dd_all_classes') %></option>
+								<option value="my-class-01">My Class 01</option>
+								<option value="my-class-02">My Class 02</option>
+							</select>
+						</div>
+
+						<button name="bulk-create" type="submit">
+							<div class="e-submit__text"><%= locale.get('b_create_users') %></div>
+							<div class="e-submit__icon">
+								<% render('frontend.static.svg.icon-arrow-right--24x24') %>
+							</div>
+						</button>
+					</form>
+				</div>
+
 			</div>
+
 		</div>
 	</div>
 
+	<!-- Scripts -->
+	<script src="/static/js/papaparse.min.js"></script>
 	<script type="text/javascript">
 		var div = document.querySelector('.v-user__create');
 		let create_learners = function(e) {
@@ -87,4 +120,4 @@
 		);
 	</script>
 
-</div>
+</section>

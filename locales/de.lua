@@ -125,8 +125,8 @@ Accounts, die länger als 12 Monate inaktiv sind, werden automatisch gelöscht.]
 	title_create_accounts = 'Accounts anlegen',
 	md_provide_csv =
 [[Du erstellst für jede Schüler:in einen Benutzernamen und ein Passwort. Wichtig: Verwende keine echten Namen – denk dir stattdessen neutrale Benutzernamen aus (z. B. schueler3). So bleiben deine Schüler:innen auf der Plattform anonym. Damit du selbst weißt, welcher Account zu wem gehört, solltest du dir eine eigene Liste anlegen.
-Bitte gib die Benutzernamen und Passwörter als CSV an – das ist eine einfache Tabelle mit kommagetrennten Werten, die du z.B. in Excel oder LibreOffice erstellen und als „CSV" speichern oder einfach von Hand schreiben kannst. Die erste Zeile enthält die Überschriften `username` und `password`, darunter folgt pro Zeile ein Account.
-**Beispiel:**]],
+Bitte gib die Benutzernamen und Passwörter als CSV an – das ist eine einfache Tabelle mit kommagetrennten Werten, die du z.B. in Excel oder LibreOffice erstellen und als „CSV" speichern oder einfach von Hand schreiben kannst. Die erste Zeile enthält die Überschriften `username` und `password`, darunter folgt pro Zeile ein Account.]],
+	title_example = 'Beispiel',
 	title_upload_csv = 'CSV-Datei hochladen',
 	text_paste_csv = 'Alternativ kannst du die Tabelle auch direkt hier hinein kopieren:',
 	b_create_users = 'Account anlegen',
