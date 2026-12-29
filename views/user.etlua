@@ -35,14 +35,23 @@
 
 <div class="u-padding-x">
 
-<%
-if current_user.is_teacher then
+<% if current_user.is_teacher then
 	render('frontend.views.partials.students-grid')
-	render('frontend.views.partials.student-create')
-end
+end %>
 
-if current_user.is_teacher or current_user:isadmin() then
-%>
+<% if current_user.is_teacher then %>
+	<section class="v-user__create u-border-top-double">
+
+		<div class="v-user__options-heading">
+			<h2 class="c-heading__section-title"><%= locale.get('title_create_accounts') %></h2>
+		</div>
+
+		<% render('frontend.views.partials.student-create') %>
+
+	</section>
+<% end %>
+
+<% if current_user.is_teacher or current_user:isadmin() then %>
 
 	<section class="v-user__account">
 
