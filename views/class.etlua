@@ -1,113 +1,166 @@
-<% -- TODO New Component (too complex?) or just replace CSS classes? %>
-<% -- TODO Replace class puzzle when decided %>
-<% -- TODO Adapt to user.etlua options blocks (as components?) %>
-<header class="v-puzzle__header u-padding-x">
-	<div class="v-puzzle__header-contents">
+<%
+content_for('title', 'Class Name**')
 
-		<div class="v-puzzle__header-image">
-			<img src="/static/images/puzzle-placeholder-02.webp" alt="">
-		</div>
-
-		<div class="v-puzzle__header-text">
-			<p class="v-puzzle__header-grade"><%= locale.get('title_class') %></p>
-			<h1 class="v-puzzle__header-title"><%= class.name %></h1>
-			<div class="v-puzzle__header-links">
-				<% render('frontend.views.partials.button', {
-					label   = locale.get('b_edit_details'),
-					url	 = '#',
-					color   = 'black',
-					icon	= 'wrench',
-				}) %>
-				<% render('frontend.views.partials.button', {
-					label   = locale.get('b_share_qr'),
-					url	 = '#',
-					color   = 'black',
-					icon	= 'qr-code',
-				}) %>
-			</div>
-		</div>
-
-	</div>
-</header>
+--[[ TODO: New hero model for classes ]]
+render('frontend.views.partials.hero', {
+	model		= 'user-page',
+	title		= 'Class Name**',
+})
+%>
 
 <div class="u-padding-x">
 
-	<% -- Puzzles %>
-<!--
+	<% --[[ Puzzles ]] %>
 	<div class="v-class__puzzles">
 
 		<div class="v-class__puzzles-heading">
-			<% --[[
-			render('frontend.views.partials.section-heading-full-width', {
-				title	= 'Student\'s Puzzles',
-				link	= {
-					label   = 'Add Puzzle',
-					url	 = '#',
-					color   = 'yellow',
-					icon	= 'plus',
-				}
-			})
-]]
-			%>
-		</div>
-
-		<div class="v-class__puzzles-grid">
-			<% --[[
-			render('frontend.views.partials.puzzles-grid', {
-				puzzles = 3
-			})
-]]
-			%>
-		</div>
-
-	</div>
--->
-
-	<% -- Options %>
-	<div class="v-class__options">
-
-		<div class="v-class__options-heading">
 			<% render('frontend.views.partials.section-heading-full-width', {
-				title   = locale.get('title_students_class'),
+				title	= 'Class Puzzles',
+				links	= {
+					{
+						label   = 'Arrange',
+						url	 	= '#',
+						color   = 'yellow',
+						size 	= 'small',
+						icon	= 'arrows-right-left',
+					},
+					{
+						label   = 'Add Puzzle',
+						url	 	= '#',
+						color   = 'yellow',
+						size 	= 'small',
+						icon	= 'plus',
+					},
+				}
 			}) %>
 		</div>
 
-		<div class="v-class__options-contents">
+		<div class="v-class__puzzles-grid">
+			<% render('frontend.views.partials.puzzles-grid', {
+				grade = 5,
+				puzzles = my_puzzles
+			}) %>
+		</div>
 
-			<div class="v-class__options-students">
-				<h3 class="v-class__options-title">Schüler:innen</h3>
-				<ul class="v-class__options-students-list">
-					<% for _, id in pairs(class.editor_ids) do %>
-						<li class="v-class__options-students-list-item">
-							<span class="v-class__options-students-list-name">
-								<%= package.loaded.Users:find({ id = id }).username %>
-							</span>
-							<button class="v-class__options-students-list-remove">
-								<% render('frontend.static.svg.icon-cross--24x24') %>
-							</button>
-						</li>
-					<% end %>
-				</ul>
+	</div>
+
+	<% --[[ Class students ]] %>
+	<div class="v-class__students">
+		<section class="l-section-left-title">
+
+			<div class="l-section-left-title__title">
+				<h2 class="c-heading__section-title">
+					Class students**
+				</h2>
 			</div>
 
-			<div class="v-class__options-delete">
-				<h3 class="v-class__options-title"><%= locale.get('title_delete_class') %></h3>
-				<p class="v-class__options-delete-message">
-					<%= locale.get('text_delete_class') %>
-				</p>
-				<div class="v-class__options-delete-link">
-					<% render('frontend.views.partials.button', {
-						label   = locale.get('b_delete_class'),
-						url	 = '#',
-						color   = 'red',
-						icon	= 'arrow-right',
-					}) %>
+			<div class="l-section-left-title__contents">
+
+				<div class="l-section-left-title__block">
+					<div class="v-class__students-list">
+						<% for i = 1, 20 do %>
+							<div class="v-class__student">
+								<a href="#" class="v-class__student-anchor">student_username</a>
+								<button onclick="FAKE_studentRemoveFromClass()"
+									class="v-class__student-removal"
+									aria-label="Remove from class**"
+								>
+									<% render('frontend.static.svg.icon-cross--24x24') %>
+								</button>
+							</div>
+						<% end %>
+					</div>
+				</div>
+
+				<div class="l-section-left-title__block --cols-2">
+
+					<% --[[ Add student ]] %>
+					<div class="v-user__options-block">
+						<h3 class="v-user__options-block-title">Add student**</h3>
+						<div class="v-user__options-block-contents">
+							<form name="change-class-name" method="POST" onsubmit="FAKE__handleSubmit(event)">
+								<input type="text" name="class-name" placeholder="student_account">
+								<% render('frontend.views.partials.button', {
+									label	= 'Add student**',
+									action	= 'plus',
+								}) %>
+							</form>
+						</div>
+					</div>
+
+					<% --[[ Remove all students ]] %>
+					<div class="v-user__options-block">
+						<h3 class="v-user__options-block-title">Remove all students**</h3>
+						<div class="v-user__options-block-contents">
+							<div class="--buttons">
+								<% render('frontend.views.partials.button', {
+									label	= 'Remove all students**',
+									action	= 'FAKE__removeAllStudents()',
+									icon	= 'cross',
+								}) %>
+							</div>
+						</div>
+					</div>
+
 				</div>
 
 			</div>
 
-		</div>
-
+		</section>
 	</div>
+
+	<% --[[ Create students ]] %>
+	<div class="v-class__create-students">
+		<% render('frontend.views.partials.student-create') %>
+	</div>
+
+	<% --[[ Class details ]] %>
+	<div class="v-class__details">
+		<section class="l-section-left-title">
+
+			<div class="l-section-left-title__title">
+				<h2 class="c-heading__section-title">
+					Class details**
+				</h2>
+			</div>
+
+			<div class="l-section-left-title__contents">
+				<div class="l-section-left-title__block --cols-2">
+
+					<% --[[ Class name ]] %>
+					<div class="v-user__options-block">
+						<h3 class="v-user__options-block-title">Class name**</h3>
+						<div class="v-user__options-block-contents">
+							<form name="change-class-name" method="POST" onsubmit="FAKE__handleSubmit(event)">
+								<input type="text" name="class-name" value="Class Name**">
+								<% render('frontend.views.partials.button', {
+									label	= 'Change name**',
+									action	= 'submit',
+								}) %>
+							</form>
+						</div>
+					</div>
+
+					<% --[[ Delete class ]] %>
+					<div class="v-user__options-block">
+						<h3 class="v-user__options-block-title">Delete class**</h3>
+						<div class="v-user__options-block-contents">
+							<div class="--buttons">
+								<% render('frontend.views.partials.button', {
+									label	= 'Delete class**',
+									action	= 'FAKE__deleteClass()',
+									color	= 'red',
+									icon	= 'cross',
+								}) %>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+		</section>
+	</div>
+
 
 </div>

@@ -214,6 +214,15 @@ app:get('/class/:id', capture_errors(cached(function (self)
 end)))
 ]]--
 
+--[[ TODO: Marc's puzzle list for testing ]]
+app:get('/class', capture_errors(cached(function (self)
+	self.collection = { name = locale.get('dd_all_grades') }
+	self.params.username = 'jadga'
+	self.params.items_per_page = 6
+	self.puzzles = ProjectController.user_projects(self)
+	return { render = 'class', css_class = 'class' }
+end)))
+
 -- USERS --
 
 app:get('/user(/:username)', capture_errors(cached(function (self)
