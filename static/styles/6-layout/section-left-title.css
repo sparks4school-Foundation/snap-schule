@@ -4,12 +4,28 @@
  * .l-section-left-title
  * - .l-section-left-title__title
  * - .l-section-left-title__contents
- * --- .l-section-left-title__cols-2
+ * --- .l-section-left-title__cols-2 (optional)
 **/
 
 
 .l-section-left-title {
+  position: relative;
   padding-top: var(--space-16);
+
+  border-top: 1px solid var(--color-grey-300);
+
+  &::before {
+    content: '';
+
+    display: block;
+    height: var(--space-8);
+    width: var(--space-64);
+    background-color: var(--color-blue);
+
+    position: absolute;
+    top: -8px;
+    left: 0;
+  }
 
   @media (min-width: 1280px) {
     display: grid;
