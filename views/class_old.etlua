@@ -1,0 +1,113 @@
+<% -- TODO New Component (too complex?) or just replace CSS classes? %>
+<% -- TODO Replace class puzzle when decided %>
+<% -- TODO Adapt to user.etlua options blocks (as components?) %>
+<header class="v-puzzle__header u-padding-x">
+	<div class="v-puzzle__header-contents">
+
+		<div class="v-puzzle__header-image">
+			<img src="/static/images/puzzle-placeholder-02.webp" alt="">
+		</div>
+
+		<div class="v-puzzle__header-text">
+			<p class="v-puzzle__header-grade"><%= locale.get('title_class') %></p>
+			<h1 class="v-puzzle__header-title"><%= class.name %></h1>
+			<div class="v-puzzle__header-links">
+				<% render('frontend.views.partials.button', {
+					label   = locale.get('b_edit_details'),
+					url	 = '#',
+					color   = 'black',
+					icon	= 'wrench',
+				}) %>
+				<% render('frontend.views.partials.button', {
+					label   = locale.get('b_share_qr'),
+					url	 = '#',
+					color   = 'black',
+					icon	= 'qr-code',
+				}) %>
+			</div>
+		</div>
+
+	</div>
+</header>
+
+<div class="u-padding-x">
+
+	<% -- Puzzles %>
+<!--
+	<div class="v-class-old__puzzles">
+
+		<div class="v-class-old__puzzles-heading">
+			<% --[[
+			render('frontend.views.partials.section-heading-full-width', {
+				title	= 'Student\'s Puzzles',
+				link	= {
+					label   = 'Add Puzzle',
+					url	 = '#',
+					color   = 'yellow',
+					icon	= 'plus',
+				}
+			})
+]]
+			%>
+		</div>
+
+		<div class="v-class-old__puzzles-grid">
+			<% --[[
+			render('frontend.views.partials.puzzles-grid', {
+				puzzles = 3
+			})
+]]
+			%>
+		</div>
+
+	</div>
+-->
+
+	<% -- Options %>
+	<div class="v-class-old__options">
+
+		<div class="v-class-old__options-heading">
+			<% render('frontend.views.partials.section-heading-full-width', {
+				title   = locale.get('title_students_class'),
+			}) %>
+		</div>
+
+		<div class="v-class-old__options-contents">
+
+			<div class="v-class-old__options-students">
+				<h3 class="v-class-old__options-title">Schüler:innen</h3>
+				<ul class="v-class-old__options-students-list">
+					<% for _, id in pairs(class.editor_ids) do %>
+						<li class="v-class-old__options-students-list-item">
+							<span class="v-class-old__options-students-list-name">
+								<%= package.loaded.Users:find({ id = id }).username %>
+							</span>
+							<button class="v-class-old__options-students-list-remove">
+								<% render('frontend.static.svg.icon-cross--24x24') %>
+							</button>
+						</li>
+					<% end %>
+				</ul>
+			</div>
+
+			<div class="v-class-old__options-delete">
+				<h3 class="v-class-old__options-title"><%= locale.get('title_delete_class') %></h3>
+				<p class="v-class-old__options-delete-message">
+					<%= locale.get('text_delete_class') %>
+				</p>
+				<div class="v-class-old__options-delete-link">
+					<% render('frontend.views.partials.button', {
+						label   = locale.get('b_delete_class'),
+						url	 = '#',
+						color   = 'red',
+						icon	= 'arrow-right',
+					}) %>
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</div>

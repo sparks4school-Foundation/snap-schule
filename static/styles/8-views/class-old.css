@@ -1,0 +1,165 @@
+/**
+ * Views / Class
+ */
+
+
+
+
+
+/* Puzzles */
+
+
+.v-class-old__puzzles {
+  margin-top: var(--space-72);
+
+  @media (min-width: 1024px) {
+    margin-top: var(--space-80);
+  }
+
+  @media (min-width: 1280px) {
+    margin-top: var(--space-120);
+  }
+}
+
+
+.v-class-old__puzzles-heading {
+  margin-top: var(--space-16);
+}
+
+
+.v-class-old__puzzles-grid {
+  margin-top: var(--space-40);
+}
+
+
+
+
+
+/* Options */
+
+
+.v-class-old__options {
+  margin-top: var(--space-64);
+
+  @media (min-width: 1024px) {
+    margin-top: var(--space-80);
+  }
+
+  @media (min-width: 1280px) {
+    margin-top: var(--space-120);
+  }
+}
+
+
+.v-class-old__options-heading {
+  margin-top: var(--space-16);
+
+  @media (min-width: 1280px) {
+
+    .c-heading__section-title {
+      max-width: var(--space-320);
+    }
+  }
+}
+
+
+.v-class-old__options-contents {
+  margin-top: var(--space-48);
+
+  @media (min-width: 640px) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-24);
+  }
+
+  @media (min-width: 1280px) {
+    margin-top: 0;
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-32);
+
+    & > div:first-child {
+      grid-column-start: 2;
+    }
+  }
+}
+
+
+.v-class-old__options-title {
+  margin-bottom: var(--space-24);
+
+  font-size: var(--fontSize-20);
+  font-weight: 900;
+}
+
+
+.v-class-old__options-students-list {
+  display: grid;
+  gap: var(--space-12);
+}
+
+
+.v-class-old__options-students-list-item {
+  display: flex;
+  align-items: center;
+}
+
+
+.v-class-old__options-students-list-item input {
+  margin-right: var(--space-8);
+}
+
+
+.v-class-old__options-students-select-all {
+  margin-bottom: var(--space-12);
+}
+
+
+.v-class-old__options-students-delete {
+  margin-top: var(--space-24);
+}
+
+
+.v-class-old__options-students-list-name a {
+  font-family: var(--fontFamily-mono);
+  color: var(--color-blue);
+  text-decoration: none;
+  transition: color var(--duration-200);
+
+  &:hover {
+    color: var(--color-black);
+  }
+}
+
+
+.v-class-old__options-students-list-remove {
+  all: unset;
+
+  margin-left: var(--space-6);
+  width: var(--space-16);
+  height: var(--space-16);
+
+  opacity: 0.25;
+  transform: translateY(1px);
+  transition: all var(--duration-200);
+
+  &:hover {
+    cursor: pointer;
+    opacity: 1;
+    color: var(--color-red);
+  }
+}
+
+
+.v-class-old__options-delete {
+  margin-top: var(--space-48);
+
+  @media (min-width: 640px) {
+    margin-top: 0;
+  }
+}
+
+
+.v-class-old__options-delete-link {
+  margin-top: var(--space-24);
+}
