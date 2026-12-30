@@ -56,7 +56,7 @@
 								class="--small"
 								name="class"
 							>
-								<option value="all"><%= locale.get('dd_all_classes') %></option>
+								<option value="no-class">No class</option>
 								<option value="my-class-01">My Class 01</option>
 								<option value="my-class-02">My Class 02</option>
 							</select>
