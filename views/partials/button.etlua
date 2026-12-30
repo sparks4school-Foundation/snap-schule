@@ -1,8 +1,13 @@
 <%
-local html_element = action and 'button' or 'a'
-local color_class = '--' .. color
-local size_class = size == 'small' and '--small' or ''
-local icon_path = 'frontend.static.svg.icon-' .. icon .. '--24x24'
+-- parameters:
+-- action, url, color (optional), size (optional),
+-- icon (optional), data_attribute (optional),
+
+local html_element 	= action and 'button' or 'a'
+local color_class 	= color and '--' .. color or '--yellow'
+local size_class 	= size == 'small' and '--small' or ''
+local icon_name 	= icon or 'arrow-right'
+local icon_path 	= 'frontend.static.svg.icon-' .. icon_name .. '--24x24'
 
 if url and external then
 	-- This is an external URL, so it should display a popup window
