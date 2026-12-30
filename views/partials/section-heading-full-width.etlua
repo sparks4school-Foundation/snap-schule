@@ -1,6 +1,5 @@
 <%
--- TODO Can it be like a template? Content to be passed into? As in application
--- To add a link at the bottom of the component
+-- parameters: title, links
 %>
 
 <div class="section-heading-full-width u-border-top-double">
@@ -9,9 +8,11 @@
     <h2 class="c-heading__section-title"><%= title %></h2>
   </div>
 
-  <% if link then %>
-    <div class="section-heading-full-width__link">
-      <% render('frontend.views.partials.button', link) %>
+  <% if links then %>
+    <div class="section-heading-full-width__links">
+      <% for _, link in pairs(links) do
+        render('frontend.views.partials.button', link)
+      end %>
     </div>
   <% end %>
 
