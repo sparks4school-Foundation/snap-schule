@@ -1,10 +1,14 @@
 <%
+-- parameters: model, title, subtitle (optional)
 local css_class = '--' .. model
 %>
 
 <header class="c-hero <%= css_class %> u-padding-x">
 
-	<p class="c-hero__subtitle"><%= subtitle %></p>
+	<% if subtitle and subtitle ~= '' then %>
+		<p class="c-hero__subtitle"><%= subtitle %></p>
+	<% end %>
+
 	<h1 class="c-hero__title"><%= title %></h1>
 
 </header>
