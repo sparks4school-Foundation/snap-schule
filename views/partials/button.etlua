@@ -1,7 +1,14 @@
 <%
 -- parameters:
--- action, url, color (optional), size (optional),
--- icon (optional), data_attribute (optional),
+-- label
+-- icon (optional): 'arrow-right' (default)
+-- action: 'functionName()' or 'submit'
+-- url (optional): used when there is no action
+-- target (optional)
+-- external (optional)
+-- color (optional): yellow (default), black, red
+-- size (optional): nil (default), 'small'
+-- data_attribute (optional)
 
 local html_element 	= action and 'button' or 'a'
 local color_class 	= color and '--' .. color or '--yellow'
@@ -18,7 +25,10 @@ end
 
 <<%= html_element %>
 
-	<% if action then %>
+	<% if action and action == 'submit' then %>
+		type="submit"
+	<% elseif action then %>
+		type="button"
 		onclick="<%= ' .. util.escape_html(action) .. ' %>"
 	<% else %>
 		href="<%= ' .. url .. ' %>"
