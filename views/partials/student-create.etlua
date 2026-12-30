@@ -7,7 +7,7 @@
 	</div>
 
 	<div class="l-section-left-title__contents">
-		<div class="l-section-left-title__cols-2">
+		<div class="l-section-left-title__block --cols-2">
 
 			<div class="v-user__options-block">
 				<h3 class="v-user__options-block-title"><%= locale.get('title_bulk_creation') %></h3>

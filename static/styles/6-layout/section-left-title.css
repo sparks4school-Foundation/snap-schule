@@ -4,7 +4,8 @@
  * .l-section-left-title
  * - .l-section-left-title__title
  * - .l-section-left-title__contents
- * --- .l-section-left-title__cols-2 (optional)
+ * --- .l-section-left-title__block
+ * --- .l-section-left-title__block.--cols-2
 **/
 
 
@@ -41,15 +42,33 @@
 
 .l-section-left-title__contents {
   margin-top: var(--space-32);
+
+  display: grid;
+  row-gap: var(--space-40);
+
+  @media (min-width: 768px) {
+    row-gap: var(--space-64);
+  }
+
+  @media (min-width: 1024px) {
+    row-gap: var(--space-80);
+  }
+
+  @media (min-width: 1280px) {
+    row-gap: var(--space-96);
+  }
 }
 
 
-.l-section-left-title__cols-2 {
-  display: grid;
-  row-gap: var(--space-32);
+.l-section-left-title__block {
 
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-    column-gap: calc(100cqw / 12);
+  &.--cols-2 {
+    display: grid;
+    row-gap: var(--space-32);
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: calc(100cqw / 12);
+    }
   }
 }
