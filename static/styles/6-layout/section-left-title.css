@@ -2,7 +2,9 @@
  * Layout / Section Left Title
  *
  * .l-section-left-title
- * - .l-section-left-title__title
+ * - .l-section-left-title__left
+ * --- h2.c-heading__section-title
+ * --- .l-section-left-title__left-contents
  * - .l-section-left-title__contents
  * --- .l-section-left-title__block
  * --- .l-section-left-title__block.--cols-2
@@ -36,6 +38,15 @@
 
   @media (min-width: 1536px) {
     padding-right: calc(100cqw / 12);
+  }
+}
+
+
+.l-section-left-title__left-contents {
+  margin-top: var(--space-32);
+
+  @media (min-width: 1280px) {
+    margin-top: var(--space-64);
   }
 }
 
