@@ -62,12 +62,12 @@
 							</select>
 						</div>
 
-						<button name="bulk-create" type="submit">
-							<div class="e-submit__text"><%= locale.get('b_create_users') %></div>
-							<div class="e-submit__icon">
-								<% render('frontend.static.svg.icon-arrow-right--24x24') %>
-							</div>
-						</button>
+						<% render('frontend.views.partials.button', {
+							label   = locale.get('b_create_users'),
+							action	= 'submit',
+							atts 	= 'name="bulk-create"'
+						}) %>
+
 					</form>
 				</div>
 

@@ -65,14 +65,12 @@ local students = {
 					render('frontend.views.partials.button', {
 						label		= 'Delete**',
 						action 		= 'FAKE__studentDelete()',
-						color		= 'black',
 						size		= 'small',
 						icon		= 'x-circle',
 					})
 					render('frontend.views.partials.button', {
 						label		= 'Add to class**',
 						action 		= 'FAKE__studentAddToClass()',
-						color		= 'black',
 						size		= 'small',
 						icon		= 'plus',
 					})
@@ -130,14 +128,12 @@ local students = {
 				render('frontend.views.partials.button', {
 					label		= 'Delete**',
 					action 		= 'FAKE__studentDelete()',
-					color		= 'black',
 					size		= 'small',
 					icon		= 'x-circle',
 				})
 				render('frontend.views.partials.button', {
 					label		= 'Add to class**',
 					action 		= 'FAKE__studentAddToClass()',
-					color		= 'black',
 					size		= 'small',
 					icon		= 'plus',
 				})

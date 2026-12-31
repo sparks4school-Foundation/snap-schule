@@ -72,12 +72,10 @@ end %>
 							<br>
 							<input type="password" name="new-password" placeholder="<%= locale.get('placeholder_new_password') %>">
 							<input type="password" name="password-repeat" placeholder="<%= locale.get('placeholder_new_password_repeat') %>">
-							<button type="submit">
-								<div class="e-submit__text"><%= locale.get('b_change_password') %></div>
-								<div class="e-submit__icon">
-									<% render('frontend.static.svg.icon-arrow-right--24x24') %>
-								</div>
-							</button>
+							<% render('frontend.views.partials.button', {
+								label   = locale.get('b_change_password'),
+								action	= 'submit',
+							}) %>
 						</form>
 					</div>
 				</div>

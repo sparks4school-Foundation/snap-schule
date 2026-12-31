@@ -8,7 +8,7 @@
 -- external (optional)
 -- color (optional): yellow (default), black, red
 -- size (optional): nil (default), 'small'
--- data_attribute (optional)
+-- atts (optional)
 
 local html_element 	= action and 'button' or 'a'
 local color_class 	= color and '--' .. color or '--yellow'
@@ -36,7 +36,7 @@ end
 	<% end %>
 
 	class="c-button <%= color_class %> <%= size_class %>"
-	<%- data_attribute or '' %>
+	<%- atts or '' %>
 >
 	<div class="c-button__text"><%= label %></div>
 	<div class="c-button__icon"><% render(icon_path) %></div>

@@ -39,6 +39,7 @@ select {
   box-sizing: border-box;
 
   font-family: var(--fontFamily-mono);
+  font-weight: 500;
   letter-spacing: -0.025rem;
   background-color: var(--color-grey-200);
   border-radius: var(--borderRadius-default);
@@ -142,56 +143,10 @@ input[type="file"]::file-selector-button {
   background: var(--color-yellow);
   color: var(--color-black);
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
 }
 
 
 input[type="file"]::file-selector-button:hover { background: var(--color-blue); color: var(--color-white); }
 input[type="file"]:focus-visible { outline: var(--space-2) solid var(--color-blue); outline-offset: var(--space-2); }
-
-
-button[type="submit"] {
-  all: unset;
-  box-sizing: border-box;
-  margin-top: var(--space-16);
-
-  height: var(--space-40);
-  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16);
-  width: max-content;
-
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-
-  font-family: var(--fontFamily-mono);
-  text-decoration: none;
-  border-radius: var(--borderRadius-default);
-  transition: background-color var(--duration-200) ease-in-out;
-
-  color: var(--color-black);
-  background-color: var(--color-yellow);
-
-  .e-submit__text {
-    text-decoration: none;
-    transition: color var(--duration-200) ease-in-out;
-  }
-
-  .e-submit__icon {
-    width: var(--space-24);
-    height: var(--space-24);
-
-    line-height: 0;
-    transition: color var(--duration-200) ease-in-out;
-    color: var(--color-black);
-  }
-
-  &:hover {
-    cursor: pointer;
-    color: var(--color-white);
-    background-color: var(--color-blue);
-
-    .e-submit__icon {
-      color: var(--color-white);
-    }
-  }
-}

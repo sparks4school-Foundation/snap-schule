@@ -48,10 +48,17 @@ render('frontend.views.partials.hero', {
 	<div class="v-class__students">
 		<section class="l-section-left-title">
 
-			<div class="l-section-left-title__title">
+			<div class="l-section-left-title__left">
 				<h2 class="c-heading__section-title">
 					Class students**
 				</h2>
+				<div class="l-section-left-title__left-contents">
+					<% render('frontend.views.partials.button', {
+						label	= 'Manage students**',
+						url		= '/students_management',
+						icon	= 'users',
+					}) %>
+				</div>
 			</div>
 
 			<div class="l-section-left-title__contents">
@@ -118,7 +125,7 @@ render('frontend.views.partials.hero', {
 	<div class="v-class__details">
 		<section class="l-section-left-title">
 
-			<div class="l-section-left-title__title">
+			<div class="l-section-left-title__left">
 				<h2 class="c-heading__section-title">
 					Class details**
 				</h2>

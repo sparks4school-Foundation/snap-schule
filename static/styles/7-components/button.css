@@ -5,8 +5,8 @@
 
 .c-button {
   width: fit-content;
-  height: var(--space-32);
-  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-12);
+  height: var(--space-40);
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-16);
 
   display: flex;
   align-items: center;
@@ -29,15 +29,6 @@
     gap: var(--space-10);
   }
 
-  @media (min-width: 420px) {
-    height: var(--space-40);
-
-    &.--small {
-      height: var(--space-32);
-    }
-  }
-
-
   /* Black */
   &.--black {
     color: var(--color-white);
@@ -56,14 +47,13 @@
     }
   }
 
-
   /* Yellow */
   &.--yellow {
     color: var(--color-black);
     background-color: var(--color-yellow);
 
     .c-button__icon {
-      color: var(--color-black);
+      color: var(--color-blue);
     }
 
     &:hover {
@@ -76,14 +66,13 @@
     }
   }
 
-
   /* Red */
   &.--red {
     color: var(--color-white);
-    background-color: var(--color-red);
+    background-color: var(--color-red-dark);
 
     .c-button__icon {
-      color: var(--color-white);
+      color: var(--color-yellow);
     }
 
     &:hover {
@@ -95,13 +84,11 @@
 
 .c-button__text {
   font-size: var(--fontSize-14);
-
+  font-weight: 500;
   line-height: var(--lineHeight-120);
   text-decoration: none;
   transition: color var(--duration-200) ease-in-out;
-  font-weight: bold;
   text-wrap: balance;
-
 
   @media (min-width: 420px) {
     font-size: var(--fontSize-16);

@@ -33,7 +33,7 @@
 					render('frontend.views.partials.button', {
 						label		= locale.get('b_add_to_grade'),
 						action		= 'toggleAddToGrade()',
-						data_attribute = 'aria-controls="add-to-collection"',
+						atts 		= 'aria-controls="add-to-collection"',
 						color		= 'black',
 						icon		= 'folder-plus',
 					})
@@ -42,7 +42,7 @@
 					render('frontend.views.partials.button', {
 						label		= locale.get('b_share_qr'),
 						action		= 'toggleQRDialogue()',
-						data_attribute = 'aria-controls="qr-code"',
+						atts 		= 'aria-controls="qr-code"',
 						color		= 'black',
 						icon		= 'qr-code',
 					})
@@ -94,19 +94,14 @@
 
 					<% for idx, link in pairs(links) do %>
 						<li class="v-puzzle__links-list-item">
-							<%
-								render(
-									'frontend.views.partials.button',
-									{
-										label		= link[1],
-										url	 		= link[2],
-										color		= 'black',
-										icon		= 'arrow-up-right',
-										target	= '_blank',
-										external = true
-									}
-								)
-							%>
+							<% render('frontend.views.partials.button', {
+								label		= link[1],
+								url	 		= link[2],
+								color		= 'black',
+								icon		= 'arrow-up-right',
+								target	= '_blank',
+								external = true
+							}) %>
 						</li>
 					<% end %>
 				</ul>
@@ -145,10 +140,12 @@
 				<% end %>
 			</select>
 
-			<button class="c-button --yellow --small" onclick="addPuzzleToGrade()">
-				<div class="c-button__text"><%= locale.get('b_add_to_grade') %></div>
-				<div class="c-button__icon"><% render('frontend.static.svg.icon-plus--24x24') %></div>
-			</button>
+			<% render('frontend.views.partials.button', {
+				label	= locale.get('b_add_to_grade'),
+				action	= addPuzzleToGrade(),
+				size	= 'small',
+				icon	= 'plus',
+			}) %>
 
 		</form>
 

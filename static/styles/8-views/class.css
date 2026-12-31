@@ -69,6 +69,7 @@
 
 .v-class__student-anchor {
   font-family: var(--fontFamily-mono);
+  /* font-weight: 500; */
   font-size: var(--fontSize-16);
   color: var(--color-grey-900);
   text-decoration: none;
