@@ -29,9 +29,9 @@ end
 		type="submit"
 	<% elseif action then %>
 		type="button"
-		onclick="<%= ' .. util.escape_html(action) .. ' %>"
+		onclick="<%= action %>"
 	<% else %>
-		href="<%= ' .. url .. ' %>"
+		href="<%= url %>"
 		target="<%= target or '_self' %>"
 	<% end %>
 
