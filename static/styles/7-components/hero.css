@@ -28,16 +28,21 @@
 
 .c-hero__title {
   margin-top: var(--space-8);
+  width: 100%;
 
+  text-align: center;
   font-size: var(--fontSize-32);
   font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
   @media (min-width: 1280px) {
-    font-size: var(--fontSize-48);
+    font-size: var(--fontSize-40);
   }
 
   @media (min-width: 1536px) {
-    font-size: var(--fontSize-64);
+    font-size: var(--fontSize-48);
   }
 }
 
@@ -45,21 +50,25 @@
 /* User pages */
 .c-hero.--user-page {
   background-color: var(--color-black);
-  background-image:
-    url('../../images/graphic--slashes-vertical-on-dark.svg'),
-    url('../../images/graphic--composition-rounded-on-black.svg');
 
-  background-position:
-    top 16px left 16px,
-    top right;
+  @media (min-width: 640px) {
 
-  background-repeat:
-    no-repeat,
-    no-repeat;
+    background-image:
+      url('../../images/graphic--slashes-vertical-on-dark.svg'),
+      url('../../images/graphic--composition-rounded-on-black.svg');
 
-  background-size:
-    auto calc(100% - 32px),
-    contain;
+    background-position:
+      top 16px left 16px,
+      top right;
+
+    background-repeat:
+      no-repeat,
+      no-repeat;
+
+    background-size:
+      auto calc(100% - 32px),
+      contain;
+  }
 
 
   .c-hero__subtitle {
